@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>StudyForge Study Guide</title>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 1.5cm 1.8cm;
+  }
+  body {
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #000000;
+  }
+  h1 {
+    font-size: 20pt;
+    color: #000000;
+    border-bottom: 2px solid #1a3c5e;
+    padding-bottom: 4px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 15pt;
+    color: #000000;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 3px;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #000000;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  h4 {
+    font-size: 11pt;
+    color: #000000;
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+  p { margin: 4px 0; }
+  strong { color: #000000; }
+  ul, ol { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  code {
+    background: #f0f4f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+  }
+  blockquote {
+    border-left: 3px solid #2a5f8f;
+    margin: 6px 0;
+    padding: 6px 14px;
+    background: #f8fafc;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 6px 0;
+    font-size: 10.5pt;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 4px 6px;
+    text-align: left;
+  }
+  th {
+    background: #2a5f8f;
+    color: white;
+  }
+  tr:nth-child(even) { background: #f8fafc; }
+  hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 10px 0;
+  }
+  .cover {
+    text-align: center;
+    padding-top: 60px;
+    page-break-after: always;
+  }
+  .cover h1 {
+    font-size: 32pt;
+    border: none;
+    color: #000000;
+    margin-bottom: 8px;
+  }
+  .cover .subtitle {
+    font-size: 16pt;
+    color: #333333;
+    margin-top: 6px;
+  }
+  .cover .meta {
+    font-size: 11pt;
+    color: #555555;
+    margin-top: 30px;
+  }
+  img {
+    max-width: 50%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 4px 0;
+    display: block;
+  }
+  .figure {
+    text-align: center;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    margin: 0 auto 4px auto;
+    max-width: 50%;
+  }
+  .figure-caption {
+    font-size: 9pt;
+    color: #333333;
+    font-style: italic;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;background:#1a3c5e;color:white;padding:10px 20px;text-align:center;z-index:999;font-family:Arial,sans-serif;font-size:14px;">StudyForge &mdash; <a href="study_guide.pdf" download style="color:white;text-decoration:underline;font-weight:bold;">PDF</a> &middot; <a href="study_guide.mp4" download style="color:white;text-decoration:underline;">Video</a> &middot; <a href="quiz.html" style="color:white;text-decoration:underline;">Interactive Quiz</a> &middot; <a href="cheat_sheet.pdf" style="color:white;text-decoration:underline;">Cheat Sheet</a> &middot; <a href="exam_simulator.html" style="color:white;text-decoration:underline;">Exam Simulator</a></div>
+<div class="cover">
+  <h1>StudyForge</h1>
+  <div class="subtitle"></div>
+  <div class="subtitle">CS5 Internet</div>
+  <div class="meta">Pages </div>
+  <div class="meta">Comprehensive Exam Preparation Guide</div>
+</div>
+<h1>CS5 Internet — Cambridge IGCSE Computer Science Study Guide</h1>
+
+<h2>5.1 The Internet and the World Wide Web</h2>
+
+<p>The internet and the world wide web are often used interchangeably, but they are <strong>not</strong> the same thing.</p>
+
+<p><strong>The Internet</strong> is an <strong>infrastructure</strong> — it is all the components and cables that are used to connect one device to another. It can be described as one huge <strong>network</strong>, specifically a wide area network (WAN) that spans the entire world. Millions of homes and businesses all over the world use this infrastructure to connect to each other.</p>
+
+<p><strong>The World Wide Web (WWW)</strong> is the collective term for all the <strong>websites</strong> and <strong>web pages</strong> that are available. The world wide web is accessed by using the internet. Think of the internet as the road system and the world wide web as the shops and buildings you can visit using those roads.</p>
+
+<h3>Key Distinction</h3>
+<ul>
+  <li><strong>Internet</strong> = physical infrastructure (cables, routers, servers)</li>
+  <li><strong>World Wide Web</strong> = collection of websites and web pages accessed via the internet</li>
+  <li>The internet existed before the WWW — email and file transfer were already possible</li>
+  <li>Not everything on the internet is part of the WWW (e.g. email, online gaming)</li>
+</ul>
+
+<hr>
+
+<h2>5.2 URLs and Requesting Web Pages</h2>
+
+<p>A <strong>URL (Uniform Resource Locator)</strong> is a fundamental component of the world wide web. Every website and web page has a text-based address called a URL. To access a web page, a user types the URL into the address bar of a <strong>web browser</strong>.</p>
+
+<h3>Components of a URL</h3>
+
+<p>A URL has <strong>three main components</strong>:</p>
+
+<ol>
+  <li><strong>Protocol</strong> — e.g. <code>https://</code> — defines the rules for data transfer</li>
+  <li><strong>Domain name</strong> — e.g. <code>www.cambridge.org</code> — the human-readable name of the website</li>
+  <li><strong>Web page / file name</strong> — e.g. <code>/education</code> — the specific page or resource</li>
+</ol>
+
+<p>Example: <code>https://www.cambridge.org/education</code></p>
+
+<h3>How Web Pages Are Requested and Retrieved</h3>
+
+<ol>
+  <li>The user opens their <strong>web browser</strong> and types the URL into the address bar.</li>
+  <li>The web browser sends the URL to a <strong>Domain Name Server (DNS)</strong>.</li>
+  <li>The DNS searches its database for the domain name to find the equivalent <strong>IP address</strong>. If it cannot find it, the request is forwarded to another DNS until the domain is found or reported as not found.</li>
+  <li>The DNS sends the IP address back to the web browser.</li>
+  <li>The web browser uses the IP address to send a request to the <strong>web server</strong> using the <strong>HTTP</strong> protocol.</li>
+  <li>The web server sends the data for the web page (HTML, CSS, JavaScript) back to the web browser.</li>
+  <li>The web browser <strong>renders</strong> the HTML and CSS and runs any active scripts to display the web page.</li>
+</ol>
+
+<h3>HTTP and HTTPS</h3>
+
+<p><strong>HTTP (Hypertext Transfer Protocol)</strong> is the protocol used to transmit data between a web browser and a web server. Data sent using HTTP is <strong>not encrypted</strong>.</p>
+
+<p><strong>HTTPS (Hypertext Transfer Protocol Secure)</strong> is the encrypted version of HTTP. It provides an additional layer of security using <strong>digital certificates</strong>.</p>
+
+<ul>
+  <li>The web browser requests the web server's <strong>digital certificate</strong>.</li>
+  <li>The web server sends its digital certificate to the browser.</li>
+  <li>The browser checks if the certificate is <strong>authentic</strong> (issued by a trusted <strong>certificate authority</strong>).</li>
+  <li>If authentic, encrypted data transmission takes place.</li>
+  <li>If not authentic, the browser warns the user that the site is not secure.</li>
+</ul>
+
+<p>HTTPS uses either <strong>SSL (Secure Sockets Layer)</strong> or <strong>TLS (Transport Layer Security)</strong> to encrypt data. TLS is a newer, more secure version of SSL. You can tell a website uses HTTPS by checking the URL in the address bar and looking for the padlock icon.</p>
+
+<hr>
+
+<h2>5.3 The Purpose of a Web Browser</h2>
+
+<p>A <strong>web browser</strong> is a software application that allows you to access information available on the world wide web. It does this by requesting the HTML files and other data required to create a web page, then <strong>renders</strong> this data so that you can view it.</p>
+
+<p>A web browser is <strong>not</strong> the same as a search engine. A search engine (e.g. Google) is used to find information on the WWW. A browser (e.g. Google Chrome, Safari, Firefox) is the software used to open and display web pages.</p>
+
+<h3>Main Functions of a Web Browser</h3>
+
+<ul>
+  <li><strong>Address bar</strong> — for typing in a URL</li>
+  <li><strong>User history</strong> — keeps a record of all web pages visited</li>
+  <li><strong>Bookmarks / favourites</strong> — allows you to save web pages for quick access</li>
+  <li><strong>Tabs</strong> — allows multiple web pages to be open in the same browser window</li>
+  <li><strong>Navigation buttons</strong> — forward, back, and reload buttons</li>
+  <li><strong>Storing and managing cookies</strong></li>
+  <li><strong>Settings</strong> — access to history, bookmarks, favourites, and preferences</li>
+</ul>
+
+<hr>
+
+<h2>5.4 Cookies</h2>
+
+<p>A <strong>cookie</strong> is a small text file that is used to store data, normally about you. Cookies are created when you visit a web page and are stored by your web browser.</p>
+
+<h3>Uses of Cookies</h3>
+<ul>
+  <li>Storing usernames and passwords for accounts (e.g. social media)</li>
+  <li>Storing bank card details for online shopping</li>
+  <li>Storing shopping cart items for later purchase</li>
+  <li>Formatting websites to your preferences (colours, layout)</li>
+  <li><strong>Targeted advertising</strong> — tracking content you view to show relevant ads</li>
+</ul>
+
+<h3>Types of Cookies</h3>
+
+<p><strong>Session Cookies:</strong></p>
+<ul>
+  <li>Temporary files created when you visit a web page</li>
+  <li>Deleted as soon as you close the web browser</li>
+  <li>Not saved between sessions</li>
+  <li>Example: items in a shopping cart disappear when you close the browser</li>
+</ul>
+
+<p><strong>Persistent Cookies:</strong></p>
+<ul>
+  <li>Permanent files stored on the hard drive of your computer</li>
+  <li>Sent to the web server every time you revisit the page</li>
+  <li>Allow login details and preferences to be automatically entered</li>
+  <li>Remain until manually deleted, or until their <strong>expiration date</strong> is reached</li>
+</ul>
+
+<h3>Privacy Concerns with Cookies</h3>
+<ul>
+  <li>Cookies build up an <strong>online profile</strong> about your details and preferences</li>
+  <li>Some people feel this is an <strong>invasion of privacy</strong></li>
+  <li>Data gathered from cookies could be used for <strong>identity theft</strong></li>
+  <li>You can limit cookies by changing your web browser settings</li>
+</ul>
+
+<hr>
+
+<h2>5.5 Digital Currency and Blockchain</h2>
+
+<h3>Digital Currency</h3>
+<p>A <strong>digital currency</strong> is a method of payment that exists electronically. Rather than exchanging physical bank notes, currency is exchanged digitally using computers. Common forms include payments using:</p>
+<ul>
+  <li>Credit cards</li>
+  <li>Mobile phones</li>
+  <li>Smart watches</li>
+</ul>
+
+<p>Payment data is <strong>encrypted</strong> using the HTTPS protocol to keep it secure. Payment details can be stored in a <strong>persistent cookie</strong> for automatic entry on future visits.</p>
+
+<h3>Cryptocurrency</h3>
+<p><strong>Cryptocurrency</strong> (e.g. Bitcoin) is a type of digital currency managed by a <strong>decentralised system</strong> — there is no central authority like a bank managing the payments. Payments are encrypted using this type of currency.</p>
+
+<h3>Blockchain</h3>
+<p>Since there is no central authority, <strong>blockchain</strong> technology is used to keep track of payments.</p>
+
+<ul>
+  <li>A blockchain is a <strong>digital ledger</strong> — a list of all records/transactions made with the digital currency.</li>
+  <li>Each time a payment is made, a record is added to the ledger including a <strong>digital signature</strong> with a <strong>time and date stamp</strong>.</li>
+  <li>Once records are added, they <strong>cannot be changed</strong> (immutable).</li>
+  <li>Data in the digital ledger is <strong>encrypted</strong>.</li>
+  <li>Anyone can <strong>view</strong> the data, but no one can alter it.</li>
+</ul>
+
+<hr>
+
+<h2>5.6 Cyber Security — Brute-Force Attack</h2>
+
+<p>A <strong>brute-force attack</strong> is when a perpetrator tries to break into a computer or account by repeatedly entering different password combinations until the correct one is found. This can be done manually or using automated software that cycles through many combinations.</p>
+
+<h3>Aim</h3>
+<p>To gain access to your computer or account to steal personal data or use your account for criminal activity (e.g. online purchases).</p>
+
+<h3>Security Solutions</h3>
+<ol>
+  <li><strong>Strong password</strong> — mix uppercase and lowercase letters, numbers, and symbols in a way that does not form any word or phrase. Example: <code>1gH6dk@dnlwm!dosTsjlpa</code></li>
+  <li><strong>Limited login attempts</strong> — lock the account after a set number of failed attempts</li>
+  <li><strong>Biometric password</strong> — uses biological data (e.g. fingerprint) that is unique to each individual</li>
+  <li><strong>Two-step verification</strong> (two-factor authentication) — requires a second input (e.g. code sent to your phone or email) in addition to the password</li>
+</ol>
+
+<hr>
+
+<h2>5.7 Cyber Security — Data Interception</h2>
+
+<p><strong>Data interception</strong> occurs when perpetrators intercept <strong>data packets</strong> as they are transmitted across a network. This is often done using a <strong>packet sniffer</strong> — software installed on hardware (e.g. a router) that examines packets of data sent across the network to find useful information.</p>
+
+<h3>Aim</h3>
+<p>To steal personal data for criminal activity such as identity theft and fraud.</p>
+
+<h3>How It Happens</h3>
+<ul>
+  <li>Perpetrators may set up fake free Wi-Fi connections to intercept data</li>
+  <li>Always verify the legitimacy of free Wi-Fi before connecting</li>
+</ul>
+
+<h3>Security Solutions</h3>
+<ul>
+  <li><strong>Encryption</strong> using the SSL/TLS protocol (check for HTTPS in the URL)</li>
+  <li>Set your browser to only connect to websites that use encryption</li>
+  <li>Use a <strong>VPN (Virtual Private Network)</strong> to encrypt all data transmitted</li>
+</ul>
+
+<hr>
+
+<h2>5.8 Cyber Security — DDoS Attack</h2>
+
+<p>A <strong>Distributed Denial of Service (DDoS) attack</strong> floods a web server with so many requests that it slows down and eventually crashes, causing a denial of service to legitimate users.</p>
+
+<h3>How It Works</h3>
+<ol>
+  <li>A perpetrator sends <strong>malware</strong> to many computers to create a <strong>botnet</strong> (bot network).</li>
+  <li>Infected computers become <strong>bots</strong> (also called <strong>zombies</strong> when inactive).</li>
+  <li>The perpetrator activates all bots to send multiple requests to the same web server simultaneously.</li>
+  <li>The web server becomes overwhelmed and crashes.</li>
+</ol>
+
+<h3>Aim</h3>
+<p>To cause the web server to crash, often to demand money, punish the company, or as an act of revenge or activism.</p>
+
+<h3>Security Solutions</h3>
+<ul>
+  <li><strong>Proxy server</strong> — acts as a barrier between users and the web server. It examines and filters requests, can slow the rate of incoming requests, and uses <strong>caching</strong> to block repeated requests from the same IP address.</li>
+  <li><strong>Anti-malware software</strong> — scan your computer regularly to prevent it becoming a bot in a DDoS attack.</li>
+</ul>
+
+<hr>
+
+<h2>5.9 Cyber Security — Hacking</h2>
+
+<p><strong>Hacking</strong> is the act of trying to gain <strong>unauthorised access</strong> to data. A perpetrator (hacker) uses technical skills to break into a computer or network, often via brute-force attacks or exploiting <strong>vulnerabilities</strong>.</p>
+
+<h3>Aim</h3>
+<p>To steal data, steal identity, corrupt data, leak confidential information, or as an act of revenge or activism.</p>
+
+<h3>Security Solutions</h3>
+
+<p><strong>Firewall:</strong></p>
+<ul>
+  <li>A barrier between your data and the rest of the network (can be software or hardware based)</li>
+  <li>Examines all data sent into and out of your computer against a set of rules/criteria</li>
+  <li>Can accept (allow) or reject (block) data based on these criteria</li>
+  <li>Can close unused <strong>ports</strong> to prevent hackers exploiting open ports</li>
+</ul>
+
+<p><strong>Software updates:</strong></p>
+<ul>
+  <li>Keep software up to date to patch vulnerabilities</li>
+  <li>Set software to automatically update so patches are applied promptly</li>
+</ul>
+
+<p><strong>Other solutions:</strong></p>
+<ul>
+  <li>Strong or biometric passwords</li>
+  <li>Two-step verification on all accounts</li>
+</ul>
+
+<hr>
+
+<h2>5.10 Cyber Security — Malware</h2>
+
+<p><strong>Malware</strong> is a term used to describe any malicious software designed to disrupt your computer or data.</p>
+
+<h3>Types of Malware</h3>
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td><strong>Virus</strong></td>
+    <td>Replicates itself once downloaded, corrupts stored data or uses up memory, causing the computer to slow down and crash</td>
+  </tr>
+  <tr>
+    <td><strong>Worm</strong></td>
+    <td>Also replicates itself but targets network vulnerabilities, clogs up bandwidth and slows the network</td>
+  </tr>
+  <tr>
+    <td><strong>Spyware</strong></td>
+    <td>Records your actions on your computer (e.g. keylogger records key presses), data is sent to the perpetrator for analysis</td>
+  </tr>
+  <tr>
+    <td><strong>Trojan horse</strong></td>
+    <td>Disguises other malware as harmless software (e.g. a game); once downloaded, it releases the hidden malware</td>
+  </tr>
+  <tr>
+    <td><strong>Adware</strong></td>
+    <td>Automatically creates pop-up and banner adverts when online; creators earn money from ad clicks</td>
+  </tr>
+  <tr>
+    <td><strong>Ransomware</strong></td>
+    <td>Encrypts your data and demands a ransom payment for it to be decrypted; may threaten to leak data if unpaid</td>
+  </tr>
+</table>
+
+<h3>Security Solutions</h3>
+<ul>
+  <li><strong>Anti-virus software</strong> — scans files against a known virus database, quarantines matches. Keep the software <strong>up to date</strong> as new viruses are constantly created.</li>
+  <li><strong>Anti-malware / anti-spyware</strong> — scans for worms, spyware, adware, and ransomware in a similar way.</li>
+  <li><strong>Firewall</strong> — examines incoming and outgoing data, blocks malicious downloads and prevents spyware from sending data out.</li>
+  <li><strong>Cautious downloading</strong> — only download from trusted sources; malware can be hidden in trojan horses.</li>
+  <li><strong>Backup</strong> — store a backup of data on a device not connected to the computer/network, protecting against ransomware.</li>
+  <li><strong>Encrypt personal data</strong> — if a perpetrator gains access, encrypted data will be meaningless.</li>
+  <li><strong>Virtual keyboard</strong> — prevents keyloggers from capturing passwords.</li>
+</ul>
+
+<hr>
+
+<h2>5.11 Cyber Security — Pharming</h2>
+
+<p><strong>Pharming</strong> is a cyber attack where malicious software is downloaded onto your hard drive that redirects certain website requests to a <strong>fake website</strong>. The fake website looks very similar to the genuine one (e.g. PayPal, social media). When you enter your login details, they are sent to the perpetrator.</p>
+
+<h3>Aim</h3>
+<p>To obtain personal data for criminal activity — stealing money, identity theft, or fraud.</p>
+
+<h3>Security Solutions</h3>
+<ul>
+  <li><strong>Anti-malware software</strong> — scans your computer to find and quarantine the malicious redirect file.</li>
+  <li><strong>Visually check the website</strong> before entering personal details:</li>
+  <li>Is the URL correct?</li>
+  <li>Is the site secured using HTTPS?</li>
+  <li>Does the website look normal (colours, images, text in usual places)?</li>
+  <li>Only download software and click links from <strong>trusted sources</strong>.</li>
+  <li>If in doubt, close the website without entering any details.</li>
+</ul>
+
+<hr>
+
+<h2>5.12 Cyber Security — Phishing</h2>
+
+<p><strong>Phishing</strong> is when a perpetrator sends a fake email that looks like it is from a genuine company (e.g. your bank) to trick you into clicking a link to a <strong>fake website</strong> and entering your personal details.</p>
+
+<h3>Common Phishing Messages</h3>
+<ul>
+  <li>"Unusual activity on your account — click here to check"</li>
+  <li>"You have won a prize — click here to claim"</li>
+  <li>"Confirmation needed for a purchase — click here to verify"</li>
+  <li>"Tax refund available — enter your credit card details to claim"</li>
+</ul>
+
+<h3>Aim</h3>
+<p>To steal personal data (usernames, passwords, financial details) for identity theft, fraud, or unauthorized purchases.</p>
+
+<h3>How to Identify Phishing</h3>
+<ul>
+  <li>Check <strong>spelling and tone</strong> — is the email professionally written?</li>
+  <li>Check <strong>personalisation</strong> — generic greetings like "Dear customer" suggest a phishing attempt</li>
+  <li><strong>Hover over links</strong> — check if the URL matches the genuine company</li>
+  <li>Check if the <strong>URL at the top of the screen</strong> is correct</li>
+  <li>Check if the site is <strong>secured using HTTPS</strong></li>
+  <li>Check if the <strong>website looks normal</strong> (colours, images, layout)</li>
+</ul>
+
+<h3>What to Do</h3>
+<ul>
+  <li>Never provide personal details via email links</li>
+  <li>If you've entered details on a suspicious site, <strong>change your password immediately</strong></li>
+</ul>
+
+<hr>
+
+<h2>5.13 Cyber Security — Social Engineering</h2>
+
+<p><strong>Social engineering</strong> relies on manipulating and deceiving people into providing confidential or personal data. It can take many different forms and can target both individuals and companies. Phishing is one form of social engineering.</p>
+
+<h3>Methods</h3>
+<ul>
+  <li><strong>Social media quizzes</strong> — designed to extract personal information (favourite colour, pet's name) that could be used to guess passwords</li>
+  <li><strong>Impersonation</strong> — pretending to be from the IT department to obtain login details</li>
+  <li><strong>In-person deception</strong> — building relationships with employees to extract company information about data storage and security systems</li>
+</ul>
+
+<h3>Aim</h3>
+<p>To obtain data for criminal activity, including stealing money, identity theft, fraud, and hacking.</p>
+
+<h3>Security Solutions</h3>
+<ul>
+  <li><strong>Access levels</strong> — employees are only given access to the data they directly need, limiting the damage from a successful attack. Access levels are linked to employee usernames.</li>
+  <li><strong>Employee training</strong> — train staff to recognise social engineering tactics</li>
+  <li><strong>Privacy settings</strong> — set social media to the highest privacy level so only connected people can see your data</li>
+</ul>
+
+<hr>
+
+<h2>5.14 Security Solutions Summary</h2>
+
+<table>
+  <tr>
+    <th>Security Solution</th>
+    <th>What It Does</th>
+  </tr>
+  <tr>
+    <td>Strong password</td>
+    <td>Mix of uppercase, lowercase, numbers, symbols; hard to guess</td>
+  </tr>
+  <tr>
+    <td>Limited login attempts</td>
+    <td>Locks account after set number of failed attempts</td>
+  </tr>
+  <tr>
+    <td>Biometric password</td>
+    <td>Uses unique biological data (e.g. fingerprint) for authentication</td>
+  </tr>
+  <tr>
+    <td>Two-step verification</td>
+    <td>Requires two forms of authentication (password + code)</td>
+  </tr>
+  <tr>
+    <td>Encryption (SSL/TLS)</td>
+    <td>Encrypts data during transmission so intercepted data is meaningless</td>
+  </tr>
+  <tr>
+    <td>Firewall</td>
+    <td>Barrier that examines and filters incoming/outgoing data based on rules</td>
+  </tr>
+  <tr>
+    <td>Anti-virus software</td>
+    <td>Scans files against known virus database; quarantines threats</td>
+  </tr>
+  <tr>
+    <td>Anti-malware software</td>
+    <td>Scans for all types of malware including worms, spyware, ransomware</td>
+  </tr>
+  <tr>
+    <td>Proxy server</td>
+    <td>Acts as barrier to web server; filters requests, rate limits, caches</td>
+  </tr>
+  <tr>
+    <td>Software updates</td>
+    <td>Patches vulnerabilities that hackers could exploit</td>
+  </tr>
+  <tr>
+    <td>Backup</td>
+    <td>Copy of data stored separately, protects against ransomware</td>
+  </tr>
+  <tr>
+    <td>VPN</td>
+    <td>Encrypts all data transmitted across a network</td>
+  </tr>
+  <tr>
+    <td>Access levels</td>
+    <td>Limits data access to what each user needs</td>
+  </tr>
+  <tr>
+    <td>Employee training</td>
+    <td>Raises awareness of social engineering tactics</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>Important Terms</h2>
+
+<table>
+  <tr>
+    <th>Term</th>
+    <th>Definition</th>
+  </tr>
+  <tr>
+    <td>Internet</td>
+    <td>The infrastructure (components and cables) used to connect devices worldwide; a type of wide area network (WAN)</td>
+  </tr>
+  <tr>
+    <td>World Wide Web (WWW)</td>
+    <td>The collective term for all the websites and web pages that are available, accessed using the internet</td>
+  </tr>
+  <tr>
+    <td>URL</td>
+    <td>Uniform Resource Locator; a text-based address for a web page consisting of protocol, domain name, and web page name</td>
+  </tr>
+  <tr>
+    <td>Protocol</td>
+    <td>A set of rules that defines how data is transferred, e.g. HTTP or HTTPS</td>
+  </tr>
+  <tr>
+    <td>Domain name</td>
+    <td>The human-readable name of a website (e.g. www.cambridge.org)</td>
+  </tr>
+  <tr>
+    <td>IP address</td>
+    <td>A unique numerical address that identifies a device or web server on the internet</td>
+  </tr>
+  <tr>
+    <td>DNS (Domain Name Server)</td>
+    <td>A special server that stores domain names and their equivalent IP addresses; converts URLs to IP addresses</td>
+  </tr>
+  <tr>
+    <td>Web server</td>
+    <td>A server that stores websites and sends web page data to browsers upon request</td>
+  </tr>
+  <tr>
+    <td>HTTP</td>
+    <td>Hypertext Transfer Protocol; the protocol used to transmit unencrypted data between a web browser and a web server</td>
+  </tr>
+  <tr>
+    <td>HTTPS</td>
+    <td>Hypertext Transfer Protocol Secure; the encrypted version of HTTP using SSL/TLS and digital certificates</td>
+  </tr>
+  <tr>
+    <td>HTML</td>
+    <td>Hypertext Markup Language; the language used to create the structure and content of web pages</td>
+  </tr>
+  <tr>
+    <td>CSS</td>
+    <td>Cascading Style Sheets; used to style and format the appearance of web pages</td>
+  </tr>
+  <tr>
+    <td>SSL</td>
+    <td>Secure Sockets Layer; a protocol that encrypts data sent across the internet</td>
+  </tr>
+  <tr>
+    <td>TLS</td>
+    <td>Transport Layer Security; a newer, more secure version of SSL used for encrypting data</td>
+  </tr>
+  <tr>
+    <td>Digital certificate</td>
+    <td>A certificate issued by a certificate authority that authenticates a website, enabling encrypted HTTPS communication</td>
+  </tr>
+  <tr>
+    <td>Certificate authority</td>
+    <td>An organisation that checks whether a website is authentic and issues digital certificates</td>
+  </tr>
+  <tr>
+    <td>Web browser</td>
+    <td>A software application that requests, retrieves, and renders web pages so users can view them</td>
+  </tr>
+  <tr>
+    <td>Render</td>
+    <td>The process by which a web browser interprets HTML, CSS, and scripts to display a web page</td>
+  </tr>
+  <tr>
+    <td>Search engine</td>
+    <td>A tool used to find information on the world wide web (e.g. Google) — not to be confused with a web browser</td>
+  </tr>
+  <tr>
+    <td>Cookie</td>
+    <td>A small text file stored by a web browser that holds data about a user (e.g. login details, preferences)</td>
+  </tr>
+  <tr>
+    <td>Session cookie</td>
+    <td>A temporary cookie that is deleted when the web browser is closed</td>
+  </tr>
+  <tr>
+    <td>Persistent cookie</td>
+    <td>A permanent cookie stored on the hard drive until manually deleted or its expiration date is reached</td>
+  </tr>
+  <tr>
+    <td>Targeted advertising</td>
+    <td>Using cookies to track browsing habits and show personalised advertisements</td>
+  </tr>
+  <tr>
+    <td>Digital currency</td>
+    <td>A method of payment that exists electronically and is exchanged digitally using computers</td>
+  </tr>
+  <tr>
+    <td>Cryptocurrency</td>
+    <td>A type of digital currency (e.g. Bitcoin) managed by a decentralised system with no central authority</td>
+  </tr>
+  <tr>
+    <td>Blockchain</td>
+    <td>A digital ledger that records all transactions made with a cryptocurrency; records are encrypted and immutable</td>
+  </tr>
+  <tr>
+    <td>Digital ledger</td>
+    <td>A list of all records and transactions in a blockchain, each with a digital signature, time, and date stamp</td>
+  </tr>
+  <tr>
+    <td>Brute-force attack</td>
+    <td>A cyber attack that repeatedly tries different password combinations to break into a computer or account</td>
+  </tr>
+  <tr>
+    <td>Data interception</td>
+    <td>Intercepting data packets as they are transmitted across a network to steal personal information</td>
+  </tr>
+  <tr>
+    <td>Packet sniffer</td>
+    <td>Software installed on hardware (e.g. router) that examines data packets sent across a network</td>
+  </tr>
+  <tr>
+    <td>DDoS attack</td>
+    <td>Distributed Denial of Service attack; flooding a web server with requests from a botnet to crash it</td>
+  </tr>
+  <tr>
+    <td>Botnet</td>
+    <td>A network of computers (bots) infected with malware and controlled by a perpetrator to carry out attacks</td>
+  </tr>
+  <tr>
+    <td>Bot / Zombie</td>
+    <td>A computer that has been infected with malware and can be controlled remotely as part of a botnet</td>
+  </tr>
+  <tr>
+    <td>Malware</td>
+    <td>Malicious software designed to disrupt, damage, or gain unauthorised access to a computer or data</td>
+  </tr>
+  <tr>
+    <td>Virus</td>
+    <td>Malware that replicates itself and corrupts stored data or consumes memory, causing slowdown and crashes</td>
+  </tr>
+  <tr>
+    <td>Worm</td>
+    <td>Malware that replicates through network vulnerabilities, clogging bandwidth and slowing the network</td>
+  </tr>
+  <tr>
+    <td>Spyware</td>
+    <td>Malware that records user actions (e.g. keylogger captures key presses) and sends data to the perpetrator</td>
+  </tr>
+  <tr>
+    <td>Keylogger</td>
+    <td>A form of spyware that records all key presses on a keyboard to capture passwords and personal data</td>
+  </tr>
+  <tr>
+    <td>Trojan horse</td>
+    <td>Malware disguised as harmless software that releases other malware once downloaded</td>
+  </tr>
+  <tr>
+    <td>Adware</td>
+    <td>Malware that automatically creates pop-up and banner adverts when online</td>
+  </tr>
+  <tr>
+    <td>Ransomware</td>
+    <td>Malware that encrypts your data and demands a ransom payment for it to be decrypted</td>
+  </tr>
+  <tr>
+    <td>Hacking</td>
+    <td>The act of trying to gain unauthorised access to data by exploiting vulnerabilities in a computer or network</td>
+  </tr>
+  <tr>
+    <td>Firewall</td>
+    <td>A barrier (software or hardware) that examines data entering and leaving a computer/network against set criteria</td>
+  </tr>
+  <tr>
+    <td>Port</td>
+    <td>A communication endpoint on a computer; firewalls can close unused ports to prevent unauthorised access</td>
+  </tr>
+  <tr>
+    <td>Proxy server</td>
+    <td>A server that acts as an intermediary between users and a web server, filtering and forwarding requests</td>
+  </tr>
+  <tr>
+    <td>Anti-virus software</td>
+    <td>Software that scans files against a known virus database and quarantines any matches found</td>
+  </tr>
+  <tr>
+    <td>Anti-malware software</td>
+    <td>Software that scans for all types of malicious software, quarantining and deleting threats</td>
+  </tr>
+  <tr>
+    <td>Pharming</td>
+    <td>A cyber attack where malicious software redirects website requests to a fake website to steal personal data</td>
+  </tr>
+  <tr>
+    <td>Phishing</td>
+    <td>A cyber attack using fake emails that appear to be from genuine companies to trick users into revealing personal data</td>
+  </tr>
+  <tr>
+    <td>Social engineering</td>
+    <td>Manipulating and deceiving people into providing confidential or personal data for criminal purposes</td>
+  </tr>
+  <tr>
+    <td>Two-step verification</td>
+    <td>A security method requiring two forms of authentication (e.g. password plus a code sent to your phone)</td>
+  </tr>
+  <tr>
+    <td>Biometric password</td>
+    <td>Authentication using unique biological data such as a fingerprint or facial recognition</td>
+  </tr>
+  <tr>
+    <td>Access level</td>
+    <td>A security measure that limits what data each user can access based on their role and username</td>
+  </tr>
+  <tr>
+    <td>Backup</td>
+    <td>A copy of data stored on a separate device not connected to the computer or network</td>
+  </tr>
+  <tr>
+    <td>VPN</td>
+    <td>Virtual Private Network; encrypts all data sent across a network to prevent interception</td>
+  </tr>
+  <tr>
+    <td>Encryption</td>
+    <td>The process of converting data into a coded form that cannot be read without the correct key</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>Practice Questions</h2>
+
+<h3>Question CS5.01</h3>
+<p>What is the difference between the internet and the world wide web?</p>
+
+<p><strong>Answer:</strong> The internet is the infrastructure — the physical components and cables used to connect devices around the world. It is essentially a wide area network (WAN). The world wide web is the collection of all websites and web pages that are available, which is accessed using the internet.</p>
+
+<h3>Question CS5.02</h3>
+<p>What are the three main components of a URL? Give an example URL and label each part.</p>
+
+<p><strong>Answer:</strong> The three main components of a URL are: (1) the protocol (e.g. https://), (2) the domain name (e.g. www.cambridge.org), and (3) the web page or file name (e.g. /education). Example: https://www.cambridge.org/education.</p>
+
+<h3>Question CS5.03</h3>
+<p>Describe the process of how a web page is requested and retrieved by a web browser.</p>
+
+<p><strong>Answer:</strong> The user types the URL into the address bar of the web browser. The browser sends the URL to a Domain Name Server (DNS), which searches its database for the domain name and finds the corresponding IP address. The IP address is sent back to the browser. The browser then uses the IP address to send a request to the web server using the HTTP protocol. The web server sends the data for the web page (HTML, CSS, and active scripts) back to the browser. The browser renders the HTML and CSS and runs the scripts to display the web page.</p>
+
+<h3>Question CS5.04</h3>
+<p>What is a digital certificate and how is it used in the HTTPS protocol?</p>
+
+<p><strong>Answer:</strong> A digital certificate is a certificate issued by a certificate authority that confirms a website is authentic and trustworthy. In the HTTPS protocol, before the browser requests web page data, it first asks the web server for its digital certificate. The web server sends the certificate to the browser. The browser checks if the certificate is authentic. If it is, encrypted data transmission takes place between the browser and server. If it is not authentic, the browser reports that the website is not secure.</p>
+
+<h3>Question CS5.05</h3>
+<p>Does the web browser or the web server authenticate the digital certificate?</p>
+
+<p><strong>Answer:</strong> The web browser authenticates the digital certificate. After receiving the certificate from the web server, the web browser checks if it was issued by a trusted certificate authority to determine its authenticity.</p>
+
+<h3>Question CS5.06</h3>
+<p>Explain the difference between HTTP and HTTPS.</p>
+
+<p><strong>Answer:</strong> HTTP (Hypertext Transfer Protocol) is the standard protocol used to transmit data between a web browser and a web server, but the data is not encrypted. HTTPS (Hypertext Transfer Protocol Secure) is the encrypted version of HTTP. It uses SSL or TLS protocols and digital certificates to encrypt all data transferred between the browser and server, providing an additional layer of security.</p>
+
+<h3>Question CS5.07</h3>
+<p>State three functions of a web browser other than rendering web pages.</p>
+
+<p><strong>Answer:</strong> (1) It provides an address bar for typing in URLs. (2) It keeps a record of all web pages visited (user history). (3) It stores cookies and manages the process of transmitting them. Other valid functions include: allowing bookmarks/favourites, opening multiple tabs, and providing navigation buttons (forward, back, reload).</p>
+
+<h3>Question CS5.08</h3>
+<p>What is a cookie used for? Give two examples.</p>
+
+<p><strong>Answer:</strong> A cookie is a small text file used to store data about a user. Examples include: (1) storing usernames and passwords so you don't have to enter them every time you visit a website, and (2) storing items in a virtual shopping cart when buying products from an online company.</p>
+
+<h3>Question CS5.09</h3>
+<p>What is the difference between a session cookie and a persistent cookie?</p>
+
+<p><strong>Answer:</strong> A session cookie is a temporary file that is created when you visit a web page and is deleted as soon as you close the web browser. It does not store data between sessions. A persistent cookie is a permanent file stored on the hard drive of your computer that remains until you manually delete it or its expiration date is reached. Persistent cookies are sent to the web server every time you revisit the web page, allowing login details and preferences to be automatically entered.</p>
+
+<h3>Question CS5.10</h3>
+<p>Why do some people have an issue with cookies being used?</p>
+
+<p><strong>Answer:</strong> Some people view cookies as an invasion of privacy because cookies build up an online profile about your details and preferences. This data can be gathered to create a profile about you, which could add to the risk of identity theft. Cookies can also track your browsing habits to enable targeted advertising, which some people find intrusive.</p>
+
+<h3>Question CS5.11</h3>
+<p>What is a digital currency? Give one example of a cryptocurrency.</p>
+
+<p><strong>Answer:</strong> A digital currency is a method of payment that exists electronically. Rather than exchanging physical bank notes and coins, the currency is exchanged digitally using computers. Common forms include payments via credit cards, mobile phones, and smart watches. Bitcoin is an example of a cryptocurrency — a type of digital currency managed by a decentralised system with no central authority like a bank.</p>
+
+<h3>Question CS5.12</h3>
+<p>Give one benefit of using blockchain to track a digital currency.</p>
+
+<p><strong>Answer:</strong> One benefit of using blockchain is that once records are added to the digital ledger, they cannot be changed. This means the transaction history is immutable and tamper-proof. The data is also encrypted, which prevents anyone from being able to alter the records, providing a secure and transparent way of tracking all payments.</p>
+
+<h3>Question CS5.13</h3>
+<p>Describe how a brute-force attack works and state two security solutions that can prevent it.</p>
+
+<p><strong>Answer:</strong> In a brute-force attack, a perpetrator repeatedly enters different password combinations to try to break into a computer or account. This can be done manually or by using a software program that automatically cycles through many different combinations until the correct one is found. Two security solutions are: (1) using a strong password with a mixture of uppercase, lowercase, numbers, and symbols that does not form any recognisable word, and (2) limiting the number of attempts at entering a password before the account is locked.</p>
+
+<h3>Question CS5.14</h3>
+<p>What is data interception and what security solution can help prevent it?</p>
+
+<p><strong>Answer:</strong> Data interception is when perpetrators intercept data packets as they are transmitted across a network. This is often done using a packet sniffer — software installed on hardware such as a router that examines packets of data. The main security solution is encryption using the SSL/TLS protocol. Even if data packets are intercepted, the encrypted data will be meaningless to anyone who tries to read it. You can check if a website encrypts your data by looking for HTTPS in the URL.</p>
+
+<h3>Question CS5.15</h3>
+<p>In a DDoS attack, a perpetrator creates a botnet. Describe how the botnet is created and used.</p>
+
+<p><strong>Answer:</strong> The perpetrator sends malware to many computers to try to get users to accidentally download it. Once the malware is downloaded, the infected computer becomes a bot (also called a zombie when inactive) controlled by the perpetrator. The collection of all these bots forms a botnet. When the perpetrator wants to carry out the attack, they activate all the bots, which begin sending multiple requests to the same web server simultaneously. This floods the server with too many requests, causing it to slow down and eventually crash, denying service to legitimate users.</p>
+
+<h3>Question CS5.16</h3>
+<p>State the name of a security solution that can help prevent a DDoS attack and explain how it works.</p>
+
+<p><strong>Answer:</strong> A proxy server can help prevent a DDoS attack. It acts as a barrier to the web server by getting all requests to pass through it first. The proxy server examines each request and forwards legitimate ones to the web server. If it begins receiving many requests, it can slow the rate at which they pass through. It also uses caching to block repeated requests from the same IP address in a short time period, making it harder for bots to flood the web server.</p>
+
+<h3>Question CS5.17</h3>
+<p>What is a hacker and what is the main security solution used to prevent hacking?</p>
+
+<p><strong>Answer:</strong> A hacker is a perpetrator who tries to gain unauthorised access to data by using technical skills to break into a computer or network. This can be done through brute-force attacks or by exploiting vulnerabilities. The main security solution is a firewall — a barrier (software or hardware based) that examines all data sent into and out of a computer or network against a set of criteria/rules. It can accept or reject data and close unused ports to prevent hackers exploiting them. Additionally, keeping software up to date helps patch vulnerabilities that hackers could exploit.</p>
+
+<h3>Question CS5.18</h3>
+<p>Name four types of malware and briefly describe each one.</p>
+
+<p><strong>Answer:</strong> (1) Virus — a program that replicates itself and corrupts stored data or uses up available memory, causing the computer to slow down and crash. (2) Worm — a program that replicates itself through network vulnerabilities, clogging up bandwidth and slowing the network. (3) Spyware — a program that records your actions (e.g. a keylogger records key presses) and sends data to the perpetrator. (4) Ransomware — a program that encrypts your data and demands a ransom payment for it to be decrypted, often threatening to leak your data if unpaid.</p>
+
+<h3>Question CS5.19</h3>
+<p>What can you do to prevent a perpetrator getting your personal data through pharming?</p>
+
+<p><strong>Answer:</strong> You can run anti-malware software to scan your computer and find the malicious file that is redirecting you to fake websites. You should also visually check any website before entering personal details: check if the URL is correct, if the site uses HTTPS, and if the website looks normal (correct colours, images, and layout). You should only download software and click links from trusted sources.</p>
+
+<h3>Question CS5.20</h3>
+<p>What are three things you can look for to identify if an email is a phishing scam?</p>
+
+<p><strong>Answer:</strong> (1) Check the spelling and tone of the email — genuine companies usually write professionally. (2) Check if the email is personalised or uses a generic greeting like "Dear customer" — phishing emails are often sent in bulk without individual addressing. (3) Hover over any links in the email to check if the URL matches the genuine company's website — phishing links often lead to fake websites.</p>
+
+<h3>Question CS5.21</h3>
+<p>What is social engineering and how can a company protect against it?</p>
+
+<p><strong>Answer:</strong> Social engineering is a cyber attack that relies on manipulating and deceiving people into providing confidential or personal data. It can take many forms, including phishing emails, social media quizzes designed to extract personal information, and perpetrators impersonating IT staff or befriending employees to gather company information. Companies can protect against it by implementing access levels (so employees only have access to data they directly need), training employees to recognise social engineering tactics, and encouraging high privacy settings on social media.</p>
+
+<h3>Question CS5.22</h3>
+<p>State the name given to the infrastructure that allows a user to access the world wide web.</p>
+
+<p><strong>Answer:</strong> The internet.</p>
+
+<h3>Question CS5.23</h3>
+<p>State the name of the hardware that finds the corresponding IP address for a URL.</p>
+
+<p><strong>Answer:</strong> A Domain Name Server (DNS).</p>
+
+<h3>Question CS5.24</h3>
+<p>Draw a line to connect the correct security solution to its description: (a) Firewall, (b) Anti-malware, (c) Access levels, (d) SSL.</p>
+
+<p><strong>Answer:</strong> (a) Firewall — hardware or software based, examines traffic incoming and outgoing from a computer system or network. (b) Anti-malware — software that can be used to scan a computer for malicious files. (c) Access levels — connected to a user's username and provides information about what data the user is allowed to access on a system. (d) SSL — a protocol that encrypts data that is sent across the internet.</p>
+
+<h3>Question CS5.25</h3>
+<p>Explain two ways a perpetrator could have managed to hack into a student's social media account.</p>
+
+<p><strong>Answer:</strong> (1) The perpetrator could have used a brute-force attack, repeatedly entering different password combinations using automated software until the correct password was found. This is especially likely if the student used a weak password based on personal information. (2) The perpetrator could have used social engineering, such as sending a phishing email that appeared to be from the social media platform, tricking the student into clicking a link and entering their login details on a fake website.</p>
+
+<hr>
+
+<h2>Key Formulas and Concepts</h2>
+
+<ol>
+  <li>The internet is the physical infrastructure (WAN); the world wide web is the collection of websites accessed via the internet.</li>
+  <li>A URL has three parts: protocol + domain name + web page/file name.</li>
+  <li>The DNS converts domain names to IP addresses: URL → DNS lookup → IP address → web server request → page data returned → browser renders.</li>
+  <li>HTTP transmits unencrypted data; HTTPS encrypts data using SSL/TLS and digital certificates.</li>
+  <li>Web browsers render HTML/CSS and provide functions like address bar, history, bookmarks, tabs, navigation, and cookie management.</li>
+  <li>Session cookies are temporary (deleted on browser close); persistent cookies are permanent (until expiry or manual deletion).</li>
+  <li>Cryptocurrency uses a decentralised system with blockchain technology — an immutable, encrypted digital ledger.</li>
+  <li>Cyber security threats include: brute-force attacks, data interception, DDoS attacks, hacking, malware, pharming, phishing, and social engineering.</li>
+  <li>Each cyber threat has specific security solutions — no single solution prevents all threats; multiple layers of security are recommended.</li>
+  <li>A firewall examines incoming and outgoing data against rules and can close ports; it can be hardware or software based.</li>
+  <li>Anti-malware software scans against known threat databases, quarantines matches, and must be kept up to date.</li>
+  <li>A proxy server filters web requests, rate-limits traffic, and uses caching to defend against DDoS attacks.</li>
+</ol>
+
+<hr>
+
+<h2>Exam Focus Priorities</h2>
+
+<ol>
+  <li><strong>Internet vs. WWW</strong> — Clearly distinguish between the infrastructure (internet) and the content (WWW). This is a common exam question.</li>
+  <li><strong>URL components</strong> — Know the three parts (protocol, domain name, web page name) and be able to label an example URL.</li>
+  <li><strong>Web page retrieval process</strong> — Be able to describe the full sequence: browser → DNS → IP address → web server → HTML/CSS → render. This is frequently tested as a fill-in-the-blanks question.</li>
+  <li><strong>HTTP vs. HTTPS</strong> — Understand the role of digital certificates, certificate authorities, and SSL/TLS encryption.</li>
+  <li><strong>Cookies</strong> — Know the difference between session and persistent cookies, with examples of each.</li>
+  <li><strong>Blockchain</strong> — Understand that it is an immutable digital ledger used to track cryptocurrency transactions.</li>
+  <li><strong>Cyber threats</strong> — For each threat (brute-force, data interception, DDoS, hacking, malware, pharming, phishing, social engineering), know: what happens, what the aim is, and what security solutions can be used.</li>
+  <li><strong>Malware types</strong> — Be able to name and describe at least four types: virus, worm, spyware, trojan horse, adware, ransomware.</li>
+  <li><strong>Security solutions</strong> — Know how each works: firewall, encryption, proxy server, anti-malware, strong passwords, biometric passwords, two-step verification, access levels, software updates, backups.</li>
+  <li><strong>Matching questions</strong> — The exam may ask you to match security solutions to their descriptions. Know: Firewall = examines traffic, Anti-malware = scans for malicious files, Access levels = controls user data access, SSL = encrypts data.</li>
+</ol>
+
+</body>
+</html>

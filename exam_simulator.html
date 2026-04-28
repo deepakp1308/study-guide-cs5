@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS5 Internet — Cambridge IGCSE Computer Science Study Guide — Exam Simulator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; line-height: 1.6; }
+  .header { background: #1a3c5e; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 22px; }
+  .timer { font-size: 28px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .timer.warning { color: #ff9800; }
+  .timer.danger { color: #ff4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .exam-info {
+    background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .exam-info .stat { display: inline-block; margin: 0 16px; }
+  .exam-info .stat-val { font-size: 24px; font-weight: 700; color: #2a5f8f; }
+  .exam-info .stat-label { font-size: 12px; color: #888; }
+  .q-card {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-card .q-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .q-card .q-num { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .q-card .q-marks { font-size: 12px; color: #2a5f8f; font-weight: 600; }
+  .q-card .q-text { font-size: 16px; margin-bottom: 12px; }
+  .q-card textarea {
+    width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  .q-card textarea:focus { border-color: #2a5f8f; outline: none; }
+  .answer-reveal {
+    margin-top: 12px; padding: 12px 16px; background: #f0faf0;
+    border-left: 3px solid #2d8a4e; border-radius: 4px; font-size: 14px;
+    display: none; white-space: pre-wrap;
+  }
+  .answer-reveal.show { display: block; }
+  .controls { text-align: center; margin: 24px 0; }
+  .controls button {
+    padding: 12px 32px; border: none; border-radius: 8px; font-size: 16px;
+    font-weight: 600; cursor: pointer; margin: 0 8px;
+  }
+  .btn-start { background: #2a5f8f; color: white; }
+  .btn-start:hover { background: #1a3c5e; }
+  .btn-submit { background: #2d8a4e; color: white; }
+  .btn-submit:hover { background: #1d6a3e; }
+  .btn-show { background: #e0e0e0; color: #333; }
+  .btn-show:hover { background: #d0d0d0; }
+  .hidden { display: none; }
+  .results {
+    background: white; border-radius: 12px; padding: 32px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .results h2 { font-size: 28px; margin-bottom: 16px; }
+  .results .time-taken { font-size: 18px; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>CS5 Internet — Cambridge IGCSE Computer Science Study Guide — Exam Simulator</h1>
+  <div class="timer" id="timer">--:--</div>
+</div>
+<div class="container">
+  <div class="exam-info" id="examInfo">
+    <div class="stat"><div class="stat-val" id="totalQ">-</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val" id="totalM">-</div><div class="stat-label">Total Marks</div></div>
+    <div class="stat"><div class="stat-val" id="timeLimit">-</div><div class="stat-label">Minutes</div></div>
+    <div style="margin-top:16px;">
+      <button class="btn-start" id="btnStart" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+  <div id="questionsArea" class="hidden"></div>
+  <div id="submitArea" class="hidden controls">
+    <button class="btn-submit" onclick="submitExam()">Submit &amp; View Answers</button>
+  </div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+<script>
+const EXAM = {"title": "CS5 Internet \u2014 Cambridge IGCSE Computer Science Study Guide", "timeMinutes": 45, "questions": [{"id": "Question CS5.01", "question": "What is the difference between the internet and the world wide web?", "answer": "The internet is the infrastructure \u2014 the physical components and cables used to connect devices around the world. It is essentially a wide area network (WAN). The world wide web is the collection of all websites and web pages that are available, which is accessed using the internet.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.02", "question": "What are the three main components of a URL? Give an example URL and label each part.", "answer": "The three main components of a URL are: (1) the protocol (e.g. https://), (2) the domain name (e.g. www.cambridge.org), and (3) the web page or file name (e.g. /education). Example: https://www.cambridge.org/education.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.03", "question": "Describe the process of how a web page is requested and retrieved by a web browser.", "answer": "The user types the URL into the address bar of the web browser. The browser sends the URL to a Domain Name Server (DNS), which searches its database for the domain name and finds the corresponding IP address. The IP address is sent back to the browser. The browser then uses the IP address to send a request to the web server using the HTTP protocol. The web server sends the data for the web page (HTML, CSS, and active scripts) back to the browser. The browser renders the HTML and CSS and runs the scripts to display the web page.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.04", "question": "What is a digital certificate and how is it used in the HTTPS protocol?", "answer": "A digital certificate is a certificate issued by a certificate authority that confirms a website is authentic and trustworthy. In the HTTPS protocol, before the browser requests web page data, it first asks the web server for its digital certificate. The web server sends the certificate to the browser. The browser checks if the certificate is authentic. If it is, encrypted data transmission takes place between the browser and server. If it is not authentic, the browser reports that the website is not secure.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.05", "question": "Does the web browser or the web server authenticate the digital certificate?", "answer": "The web browser authenticates the digital certificate. After receiving the certificate from the web server, the web browser checks if it was issued by a trusted certificate authority to determine its authenticity.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.06", "question": "Explain the difference between HTTP and HTTPS.", "answer": "HTTP (Hypertext Transfer Protocol) is the standard protocol used to transmit data between a web browser and a web server, but the data is not encrypted. HTTPS (Hypertext Transfer Protocol Secure) is the encrypted version of HTTP. It uses SSL or TLS protocols and digital certificates to encrypt all data transferred between the browser and server, providing an additional layer of security.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.07", "question": "State three functions of a web browser other than rendering web pages.", "answer": "(1) It provides an address bar for typing in URLs. (2) It keeps a record of all web pages visited (user history). (3) It stores cookies and manages the process of transmitting them. Other valid functions include: allowing bookmarks/favourites, opening multiple tabs, and providing navigation buttons (forward, back, reload).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.08", "question": "What is a cookie used for? Give two examples.", "answer": "A cookie is a small text file used to store data about a user. Examples include: (1) storing usernames and passwords so you don&#x27;t have to enter them every time you visit a website, and (2) storing items in a virtual shopping cart when buying products from an online company.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.09", "question": "What is the difference between a session cookie and a persistent cookie?", "answer": "A session cookie is a temporary file that is created when you visit a web page and is deleted as soon as you close the web browser. It does not store data between sessions. A persistent cookie is a permanent file stored on the hard drive of your computer that remains until you manually delete it or its expiration date is reached. Persistent cookies are sent to the web server every time you revisit the web page, allowing login details and preferences to be automatically entered.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.10", "question": "Why do some people have an issue with cookies being used?", "answer": "Some people view cookies as an invasion of privacy because cookies build up an online profile about your details and preferences. This data can be gathered to create a profile about you, which could add to the risk of identity theft. Cookies can also track your browsing habits to enable targeted advertising, which some people find intrusive.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.11", "question": "What is a digital currency? Give one example of a cryptocurrency.", "answer": "A digital currency is a method of payment that exists electronically. Rather than exchanging physical bank notes and coins, the currency is exchanged digitally using computers. Common forms include payments via credit cards, mobile phones, and smart watches. Bitcoin is an example of a cryptocurrency \u2014 a type of digital currency managed by a decentralised system with no central authority like a bank.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.12", "question": "Give one benefit of using blockchain to track a digital currency.", "answer": "One benefit of using blockchain is that once records are added to the digital ledger, they cannot be changed. This means the transaction history is immutable and tamper-proof. The data is also encrypted, which prevents anyone from being able to alter the records, providing a secure and transparent way of tracking all payments.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.13", "question": "Describe how a brute-force attack works and state two security solutions that can prevent it.", "answer": "In a brute-force attack, a perpetrator repeatedly enters different password combinations to try to break into a computer or account. This can be done manually or by using a software program that automatically cycles through many different combinations until the correct one is found. Two security solutions are: (1) using a strong password with a mixture of uppercase, lowercase, numbers, and symbols that does not form any recognisable word, and (2) limiting the number of attempts at entering a password before the account is locked.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.14", "question": "What is data interception and what security solution can help prevent it?", "answer": "Data interception is when perpetrators intercept data packets as they are transmitted across a network. This is often done using a packet sniffer \u2014 software installed on hardware such as a router that examines packets of data. The main security solution is encryption using the SSL/TLS protocol. Even if data packets are intercepted, the encrypted data will be meaningless to anyone who tries to read it. You can check if a website encrypts your data by looking for HTTPS in the URL.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.15", "question": "In a DDoS attack, a perpetrator creates a botnet. Describe how the botnet is created and used.", "answer": "The perpetrator sends malware to many computers to try to get users to accidentally download it. Once the malware is downloaded, the infected computer becomes a bot (also called a zombie when inactive) controlled by the perpetrator. The collection of all these bots forms a botnet. When the perpetrator wants to carry out the attack, they activate all the bots, which begin sending multiple requests to the same web server simultaneously. This floods the server with too many requests, causing it to slow down and eventually crash, denying service to legitimate users.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.16", "question": "State the name of a security solution that can help prevent a DDoS attack and explain how it works.", "answer": "A proxy server can help prevent a DDoS attack. It acts as a barrier to the web server by getting all requests to pass through it first. The proxy server examines each request and forwards legitimate ones to the web server. If it begins receiving many requests, it can slow the rate at which they pass through. It also uses caching to block repeated requests from the same IP address in a short time period, making it harder for bots to flood the web server.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.17", "question": "What is a hacker and what is the main security solution used to prevent hacking?", "answer": "A hacker is a perpetrator who tries to gain unauthorised access to data by using technical skills to break into a computer or network. This can be done through brute-force attacks or by exploiting vulnerabilities. The main security solution is a firewall \u2014 a barrier (software or hardware based) that examines all data sent into and out of a computer or network against a set of criteria/rules. It can accept or reject data and close unused ports to prevent hackers exploiting them. Additionally, keeping software up to date helps patch vulnerabilities that hackers could exploit.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.18", "question": "Name four types of malware and briefly describe each one.", "answer": "(1) Virus \u2014 a program that replicates itself and corrupts stored data or uses up available memory, causing the computer to slow down and crash. (2) Worm \u2014 a program that replicates itself through network vulnerabilities, clogging up bandwidth and slowing the network. (3) Spyware \u2014 a program that records your actions (e.g. a keylogger records key presses) and sends data to the perpetrator. (4) Ransomware \u2014 a program that encrypts your data and demands a ransom payment for it to be decrypted, often threatening to leak your data if unpaid.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.19", "question": "What can you do to prevent a perpetrator getting your personal data through pharming?", "answer": "You can run anti-malware software to scan your computer and find the malicious file that is redirecting you to fake websites. You should also visually check any website before entering personal details: check if the URL is correct, if the site uses HTTPS, and if the website looks normal (correct colours, images, and layout). You should only download software and click links from trusted sources.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.20", "question": "What are three things you can look for to identify if an email is a phishing scam?", "answer": "(1) Check the spelling and tone of the email \u2014 genuine companies usually write professionally. (2) Check if the email is personalised or uses a generic greeting like &quot;Dear customer&quot; \u2014 phishing emails are often sent in bulk without individual addressing. (3) Hover over any links in the email to check if the URL matches the genuine company&#x27;s website \u2014 phishing links often lead to fake websites.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.21", "question": "What is social engineering and how can a company protect against it?", "answer": "Social engineering is a cyber attack that relies on manipulating and deceiving people into providing confidential or personal data. It can take many forms, including phishing emails, social media quizzes designed to extract personal information, and perpetrators impersonating IT staff or befriending employees to gather company information. Companies can protect against it by implementing access levels (so employees only have access to data they directly need), training employees to recognise social engineering tactics, and encouraging high privacy settings on social media.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.22", "question": "State the name given to the infrastructure that allows a user to access the world wide web.", "answer": "The internet.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.23", "question": "State the name of the hardware that finds the corresponding IP address for a URL.", "answer": "A Domain Name Server (DNS).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.24", "question": "Draw a line to connect the correct security solution to its description: (a) Firewall, (b) Anti-malware, (c) Access levels, (d) SSL.", "answer": "(a) Firewall \u2014 hardware or software based, examines traffic incoming and outgoing from a computer system or network. (b) Anti-malware \u2014 software that can be used to scan a computer for malicious files. (c) Access levels \u2014 connected to a user&#x27;s username and provides information about what data the user is allowed to access on a system. (d) SSL \u2014 a protocol that encrypts data that is sent across the internet.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS5.25", "question": "Explain two ways a perpetrator could have managed to hack into a student&#x27;s social media account.", "answer": "(1) The perpetrator could have used a brute-force attack, repeatedly entering different password combinations using automated software until the correct password was found. This is especially likely if the student used a weak password based on personal information. (2) The perpetrator could have used social engineering, such as sending a phishing email that appeared to be from the social media platform, tricking the student into clicking a link and entering their login details on a fake website.\n\n---\n\n## Key Formulas and Concepts\n\n1. The internet is the physical infrastructure (WAN); the world wide web is the collection of websites accessed via the internet.\n2. A URL has three parts: protocol + domain name + web page/file name.\n3. The DNS converts domain names to IP addresses: URL \u2192 DNS lo", "marks": 2, "hasImage": false, "imagePath": null}], "totalMarks": 50};
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = null;
+
+document.getElementById('totalQ').textContent = EXAM.questions.length;
+document.getElementById('totalM').textContent = EXAM.totalMarks;
+document.getElementById('timeLimit').textContent = EXAM.timeMinutes;
+
+function startExam() {
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  document.getElementById('submitArea').classList.remove('hidden');
+  secondsLeft = EXAM.timeMinutes * 60;
+  startTime = Date.now();
+  renderQuestions();
+  timerInterval = setInterval(tick, 1000);
+  tick();
+}
+
+function tick() {
+  secondsLeft--;
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (secondsLeft < 300 ? (secondsLeft < 60 ? ' danger' : ' warning') : '');
+  if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+
+function renderQuestions() {
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+  EXAM.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} — ${q.id}</span>
+        <span class="q-marks">[${q.marks} marks]</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <textarea id="ans_${i}" placeholder="Write your answer here..."></textarea>
+      <div class="answer-reveal" id="reveal_${i}"><b>Model Answer:</b><br>${q.answer}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  document.getElementById('submitArea').classList.add('hidden');
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.add('show'));
+  document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+  document.getElementById('timer').textContent = 'DONE';
+  document.getElementById('timer').className = 'timer';
+
+  const results = document.getElementById('resultsArea');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="results">
+      <h2>Exam Complete</h2>
+      <div class="time-taken">Time taken: ${m}m ${s}s</div>
+      <p style="margin-top:12px;color:#555;">Model answers shown below each question. Review your responses.</p>
+    </div>
+  `;
+
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_exam_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), questions: EXAM.questions.length, totalMarks: EXAM.totalMarks, timeSec: elapsed });
+    localStorage.setItem('sf_exam_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
